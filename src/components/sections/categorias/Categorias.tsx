@@ -14,7 +14,7 @@ export default function Categorias() {
       id="categorias"
       className="flex justify-center px-6 py-20 font-['Montserrat']"
     >
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-md px-8">
         <h3 className="mb-8 text-left text-3xl font-bold text-white/90">
           Categorías
         </h3>

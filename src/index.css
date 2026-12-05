@@ -3,6 +3,35 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
+@property --descripcion-gradient-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.descripcion-gradient {
+    border-color: transparent;
+    background:
+        linear-gradient(rgb(0 0 0 / 75%), rgb(0 0 0 / 75%)) padding-box,
+        linear-gradient(var(--descripcion-gradient-angle), #5227ff, #000000) border-box;
+    animation: descripcion-gradient-rotation 24s linear infinite;
+}
+
+@keyframes descripcion-gradient-rotation {
+    to {
+        --descripcion-gradient-angle: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .descripcion-gradient {
+        animation: none;
+        background:
+            linear-gradient(rgb(0 0 0 / 75%), rgb(0 0 0 / 75%)) padding-box,
+            linear-gradient(135deg, #5227ff, #000000) border-box;
+    }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

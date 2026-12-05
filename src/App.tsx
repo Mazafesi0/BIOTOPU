@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header"
 import DotGridBackground from "@/components/layout/DotGridBackground"
 import TicketSeparator from "@/components/separators/TicketSeparator"
 import Descripcion from "@/components/sections/descripcion/Descripcion"
+import Categorias from "@/components/sections/categorias/Categorias"
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <TicketSeparator />
       <main>
         <Descripcion />
+        <Categorias />
       </main>
     </div>
   )

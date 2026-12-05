@@ -12,14 +12,14 @@ export default function Categorias() {
   return (
     <section
       id="categorias"
-      className="flex justify-center px-6 py-20 font-['Montserrat']"
+      className="flex justify-center px-8 py-10 my-0 font-['Montserrat'] sm:px-6"
     >
-      <div className="w-full max-w-md px-8">
-        <h3 className="mb-8 text-left text-3xl font-bold text-white/90">
+      <div className="w-full max-w-md">
+        <h3 className="text-left text-3xl pb-8 font-bold text-white/90">
           Categorías
         </h3>
 
-        <div className="relative flex justify-center" style={{ height: "600px" }}>
+        <div className="relative flex justify-center">
           <Carousel items={items} {...carouselConfig} />
         </div>
       </div>

@@ -4,6 +4,9 @@ import Header from "@/components/layout/Header"
 import TicketSeparator from "@/components/separators/TicketSeparator"
 import Descripcion from "@/components/sections/descripcion/Descripcion"
 import Categorias from "@/components/sections/categorias/Categorias"
+import Proyecto from "@/components/sections/proyecto/Proyecto"
+import { loopTextFor } from "@/config/curvedLoop"
+import Localidad from "@/components/sections/localidad/Localidad"
 import CurvedLoopSeparator from "@/components/separators/CurvedLoopSeparator"
 import DotGridBackground from "@/components/layout/DotGridBackground"
 
@@ -18,7 +21,10 @@ export default function App() {
       <main>
         <Descripcion />
         <Categorias />
-        <CurvedLoopSeparator />
+        <CurvedLoopSeparator text={loopTextFor("proyecto")} />
+        <Proyecto />
+        <CurvedLoopSeparator text={loopTextFor("localidad")} />
+        <Localidad />
       </main>
     </div>
   )

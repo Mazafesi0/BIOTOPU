@@ -1,0 +1,15 @@
+export const dotGridConfig = {
+  preset: "calm",
+  dotSize: 3,
+  gap: 20,
+  proximity: 75,
+  strength: 0.5,
+  bounce: 0.3,
+  tension: 0.25,
+  returnDuration: 1.25,
+  shockStrength: 1,
+  swell: 0.4,
+  stretch: 0.2,
+  glow: 0.25,
+  fade: 0.5,
+}

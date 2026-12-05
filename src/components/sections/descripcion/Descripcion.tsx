@@ -1,3 +1,4 @@
+import Reveal from "@/components/common/Reveal"
 import { descripcion } from "@/data/descripcion"
 
 export default function Descripcion() {
@@ -6,7 +7,7 @@ export default function Descripcion() {
       id="descripcion"
       className="flex w-full justify-center px-6 py-20 font-['Montserrat']"
     >
-    <div>
+    <Reveal>
         <h3 className="mb-8 text-left text-3xl font-bold text-white/90">
         ¿Qué es un biotopo?
         </h3>
@@ -19,7 +20,7 @@ export default function Descripcion() {
         </div>
         </div>
         </div>
-    </div>
+    </Reveal>
     </section>
   )
 }

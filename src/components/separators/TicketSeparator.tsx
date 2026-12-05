@@ -5,7 +5,7 @@ import { ticketConfig } from "@/config/ticket"
 
 export default function TicketSeparator() {
   const [isTorn, setIsTorn] = useState(false)
-  const message = isTorn ? "¡Gracias!" : "Entrada, por favor"
+  const message = isTorn ? "¡Gracies!" : "Entrada, por favor"
 
   return (
     <section className="flex flex-col items-center gap-8 overflow-x-clip bg-black px-8 py-20 text-white sm:px-4">

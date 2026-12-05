@@ -1,3 +1,4 @@
+import Reveal from "@/components/common/Reveal"
 import Carousel from "@/components/reactbits/Carousel"
 import { carouselConfig } from "@/config/carousel"
 import { categories } from "@/config/categories"
@@ -14,7 +15,7 @@ export default function Categorias() {
       id="categorias"
       className="flex justify-center px-8 py-10 my-0 font-['Montserrat'] sm:px-6"
     >
-      <div className="w-full max-w-md">
+      <Reveal className="w-full max-w-md">
         <h3 className="text-left text-3xl pb-8 font-bold text-white/90">
           Categorías
         </h3>
@@ -22,7 +23,7 @@ export default function Categorias() {
         <div className="relative flex justify-center">
           <Carousel items={items} {...carouselConfig} />
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

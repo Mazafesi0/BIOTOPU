@@ -6,6 +6,7 @@ interface Props {
   number: string
   title: string
   children: ReactNode
+  sectionClassName?: string
   // Si es false, el contenido va sin tarjeta (útil para galerías o carruseles).
   card?: boolean
   // Contenido que va debajo de la tarjeta, fuera de ella (por ejemplo, un carrusel).
@@ -17,13 +18,14 @@ export default function CategorySection({
   number,
   title,
   children,
+  sectionClassName = "flex w-full scroll-mt-24 justify-center px-6 py-20 font-['Montserrat']",
   card = true,
   footer,
 }: Props) {
   return (
     <section
       id={id}
-      className="flex w-full scroll-mt-24 justify-center px-6 py-20 font-['Montserrat']"
+      className={sectionClassName}
     >
       <Reveal>
         <h3 className="text-left text-3xl font-bold text-white/90">

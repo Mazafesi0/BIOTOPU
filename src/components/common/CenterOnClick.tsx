@@ -11,7 +11,13 @@ const SETTLE_MS = 120
 // Tiempo máximo (ms) del efecto, por si algo no termina de quedarse quieto.
 const MAX_MS = 2500
 
-export default function CenterOnClick({ children }: { children: ReactNode }) {
+export default function CenterOnClick({
+  children,
+  onItemClick,
+}: {
+  children: ReactNode
+  onItemClick?: (item: HTMLElement) => void
+}) {
   const stopRef = useRef<() => void>(() => {})
 
   useEffect(() => () => stopRef.current(), [])
@@ -22,6 +28,9 @@ export default function CenterOnClick({ children }: { children: ReactNode }) {
 
     // Evita el salto instantáneo del enlace.
     if (item.tagName === "A") event.preventDefault()
+
+    // Avisa de qué panel se ha pulsado.
+    onItemClick?.(item)
 
     // Cancela cualquier desplazamiento anterior.
     stopRef.current()

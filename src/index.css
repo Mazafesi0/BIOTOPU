@@ -17,6 +17,24 @@
     animation: descripcion-gradient-rotation 24s linear infinite;
 }
 
+@keyframes ticket-confetti-burst {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--confetti-x)),
+            calc(-50% + var(--confetti-y))
+        ) rotate(var(--confetti-rotation));
+    }
+}
+
+.ticket-confetti-piece {
+    animation: ticket-confetti-burst 1200ms ease-out var(--confetti-delay) forwards;
+}
+
 @keyframes descripcion-gradient-rotation {
     to {
         --descripcion-gradient-angle: 360deg;
@@ -24,6 +42,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .ticket-confetti-piece {
+        display: none;
+    }
+
     .descripcion-gradient {
         animation: none;
         background:

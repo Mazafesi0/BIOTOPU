@@ -1,5 +1,26 @@
 # React + TypeScript + Vite
 
+## Contador global del ticket
+
+El número del ticket se asigna una vez por carga mediante una función SQL de
+Supabase. El contador compartido empieza en `0`, por lo que la primera carga
+recibe `Nº 000001`. La función incrementa el valor de forma atómica, incluso si
+se producen varias cargas a la vez.
+
+1. Crea un proyecto en Supabase. Abre el archivo
+   `supabase/migrations/20261207181500_global_ticket_counter.sql`, copia todo su
+   contenido SQL y pégalo en el SQL Editor de Supabase; ejecuta ese contenido.
+   No pegues la ruta del archivo como consulta SQL.
+2. Copia `.env.example` a `.env.local` y completa `VITE_SUPABASE_URL` y
+   `VITE_SUPABASE_PUBLISHABLE_KEY` con los datos del proyecto. Usa la URL base
+   del proyecto (sin `/rest/v1`) y una clave `sb_publishable_...`.
+3. Configura esas mismas variables en **Vercel → Project Settings → Environment
+   Variables** y vuelve a desplegar la web. Al migrar a Cloudflare, configura
+   las mismas variables en el entorno de compilación de Cloudflare Pages.
+
+La clave publishable está diseñada para usarse en el navegador. Nunca configures
+una clave `secret` o `service_role` en variables `VITE_`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

@@ -6,6 +6,6 @@ export const ticketConfig = {
     heading: "Entrada\nvirtual",
     detail: "· Habitación\nJaime",
     detail2: "· Biotopu tailandés",
-    number: "Nº 284619",
+    number: 0,
   },
 }

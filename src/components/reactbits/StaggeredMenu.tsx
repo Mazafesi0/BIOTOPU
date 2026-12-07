@@ -401,7 +401,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
     logoTweenRef.current?.kill();
     logoTweenRef.current = gsap.to(logo, {
-      scale: 1.4,
+      scale: 1.3,
       duration: 0.18,
       ease: 'power1.inOut',
       yoyo: true,

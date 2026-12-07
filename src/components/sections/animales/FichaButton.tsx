@@ -11,7 +11,7 @@ const MAX_MS = 2500
 
 interface Props {
   container: RefObject<HTMLElement | null>
-  animalId: string
+  itemId: string
   label: string
   onOpen: () => void
 }
@@ -37,7 +37,7 @@ function FichaIcon() {
   )
 }
 
-export default function FichaButton({ container, animalId, label, onOpen }: Props) {
+export default function FichaButton({ container, itemId, label, onOpen }: Props) {
   const button = useRef<HTMLButtonElement>(null)
   const leavingElement = useRef<HTMLSpanElement>(null)
   const leavingAnimalId = useRef<string | null>(null)
@@ -49,7 +49,7 @@ export default function FichaButton({ container, animalId, label, onOpen }: Prop
     fading: boolean
   } | null>(null)
   const hasAppeared = useRef(false)
-  const previousAnimal = useRef({ animalId, label })
+  const previousAnimal = useRef({ itemId, label })
   const [resizeTick, setResizeTick] = useState(0)
 
   useEffect(() => {
@@ -60,8 +60,8 @@ export default function FichaButton({ container, animalId, label, onOpen }: Prop
 
   useLayoutEffect(() => {
     const previous = previousAnimal.current
-    previousAnimal.current = { animalId, label }
-    if (previous.animalId === animalId || !hasAppeared.current) return
+    previousAnimal.current = { itemId, label }
+    if (previous.itemId === itemId || !hasAppeared.current) return
 
     const wrap = container.current
     const el = button.current
@@ -69,15 +69,15 @@ export default function FichaButton({ container, animalId, label, onOpen }: Prop
 
     const wrapRect = wrap.getBoundingClientRect()
     const buttonRect = el.getBoundingClientRect()
-    leavingAnimalId.current = previous.animalId
+    leavingAnimalId.current = previous.itemId
     setLeavingButton({
-      animalId: previous.animalId,
+      animalId: previous.itemId,
       x: buttonRect.left - wrapRect.left,
       y: buttonRect.top - wrapRect.top,
       fading: false,
     })
 
-    const item = wrap.querySelector<HTMLElement>(`a[href="#${animalId}"]`)
+    const item = wrap.querySelector<HTMLElement>(`a[href="#${itemId}"]`)
     if (item) {
       const itemRect = item.getBoundingClientRect()
       el.style.transform = `translate(${itemRect.left - wrapRect.left + OFFSET}px, ${
@@ -102,7 +102,7 @@ export default function FichaButton({ container, animalId, label, onOpen }: Prop
       window.clearTimeout(timeout)
       leavingAnimalId.current = null
     }
-  }, [container, animalId, label])
+  }, [container, itemId, label])
 
   useEffect(() => {
     const wrap = container.current
@@ -117,7 +117,7 @@ export default function FichaButton({ container, animalId, label, onOpen }: Prop
     let lastKey = ""
 
     const tick = (now: number) => {
-      const item = wrap.querySelector<HTMLElement>(`a[href="#${animalId}"]`)
+      const item = wrap.querySelector<HTMLElement>(`a[href="#${itemId}"]`)
       const leavingId = leavingAnimalId.current
       const leavingItem = leavingId
         ? wrap.querySelector<HTMLElement>(`a[href="#${leavingId}"]`)
@@ -161,7 +161,7 @@ export default function FichaButton({ container, animalId, label, onOpen }: Prop
 
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [container, animalId, resizeTick])
+  }, [container, itemId, resizeTick])
 
   return (
     <>

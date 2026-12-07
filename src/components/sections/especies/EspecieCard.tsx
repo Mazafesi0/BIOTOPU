@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from "react"
 import { createPortal } from "react-dom"
 import { gsap } from "gsap"
 import { revealConfig } from "@/config/animation"
-import type { Animal } from "@/data/animales"
+import type { EspecieFicha } from "@/data/especies"
 
 // Color oscuro del fondo.
 const DARK = "#050508"
@@ -20,17 +20,20 @@ const EASE_IN = revealConfig.ease ?? "power3.out"
 const EASE_OUT = "power3.in"
 
 interface Props {
-  animal: Animal
+  especie: EspecieFicha
   onClose: () => void
 }
 
-export default function AnimalCard({ animal, onClose }: Props) {
+export default function EspecieCard({ especie, onClose }: Props) {
   const overlay = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const closing = useRef(false)
   const onCloseRef = useRef(onClose)
-  onCloseRef.current = onClose
+
+  useLayoutEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   // Aparición.
   useLayoutEffect(() => {
@@ -91,7 +94,7 @@ export default function AnimalCard({ animal, onClose }: Props) {
       ref={overlay}
       role="dialog"
       aria-modal="true"
-      aria-label={animal.nombre}
+      aria-label={especie.nombre}
       onClick={close}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-6 font-['Montserrat'] backdrop-blur-sm"
     >
@@ -104,9 +107,9 @@ export default function AnimalCard({ animal, onClose }: Props) {
           className="relative h-full overflow-hidden rounded-2xl border border-white/25"
           style={{ backgroundColor: DARK }}
         >
-          {animal.fichaImagen && (
+          {especie.fichaImagen && (
             <img
-              src={animal.fichaImagen}
+              src={especie.fichaImagen}
               alt=""
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
@@ -136,19 +139,19 @@ export default function AnimalCard({ animal, onClose }: Props) {
 
           <div className="relative flex h-full flex-col justify-end p-6 text-left [text-shadow:0_1px_10px_rgba(0,0,0,0.9)]">
             <h4 className="text-3xl font-bold leading-tight text-white/95">
-              {animal.nombre}
+              {especie.nombre}
             </h4>
 
-            {animal.cientifico && (
-              <p className="mt-1 text-base italic text-white/80">{animal.cientifico}</p>
+            {especie.cientifico && (
+              <p className="mt-1 text-base italic text-white/80">{especie.cientifico}</p>
             )}
 
-            {animal.autor && (
-              <p className="mt-1 text-sm text-white/60">{animal.autor}</p>
+            {especie.autor && (
+              <p className="mt-1 text-sm text-white/60">{especie.autor}</p>
             )}
 
             <p className="mt-4 text-sm leading-relaxed text-white/85">
-              {animal.descripcion ?? "Ficha en preparación."}
+              {especie.descripcion ?? "Ficha en preparación."}
             </p>
           </div>
         </div>

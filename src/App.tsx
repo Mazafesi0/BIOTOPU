@@ -8,6 +8,7 @@ import Proyecto from "@/components/sections/proyecto/Proyecto"
 import { loopTextFor } from "@/config/curvedLoop"
 import Localidad from "@/components/sections/localidad/Localidad"
 import Animales from "@/components/sections/animales/Animales"
+import Plantas from "@/components/sections/plantas/Plantas"
 import CurvedLoopSeparator from "@/components/separators/CurvedLoopSeparator"
 import DotGridBackground from "@/components/layout/DotGridBackground"
 
@@ -28,6 +29,8 @@ export default function App() {
         <Localidad />
         <CurvedLoopSeparator text={loopTextFor("animales")} />
         <Animales />
+        <CurvedLoopSeparator text={loopTextFor("plantas")} />
+        <Plantas />
       </main>
     </div>
   )

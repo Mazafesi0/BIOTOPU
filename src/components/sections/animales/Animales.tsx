@@ -4,7 +4,7 @@ import CenterOnClick from "@/components/common/CenterOnClick"
 import AccordionGallery from "@/components/reactbits/AccordionGallery"
 import { accordionGalleryConfig } from "@/config/accordionGallery"
 import { animales } from "@/data/animales"
-import AnimalCard from "@/components/sections/animales/AnimalCard"
+import EspecieCard from "@/components/sections/especies/EspecieCard"
 import FichaButton from "@/components/sections/animales/FichaButton"
 
 const items = animales.map((animal) => ({
@@ -54,7 +54,7 @@ export default function Animales() {
 
         <FichaButton
           container={wrapper}
-          animalId={activeAnimal.id}
+          itemId={activeAnimal.id}
           label={activeAnimal.nombre}
           onOpen={() => setOpenId(activeAnimal.id)}
         />
@@ -65,7 +65,7 @@ export default function Animales() {
       </p>
 
       {openAnimal && (
-        <AnimalCard animal={openAnimal} onClose={() => setOpenId(null)} />
+        <EspecieCard especie={openAnimal} onClose={() => setOpenId(null)} />
       )}
     </CategorySection>
   )

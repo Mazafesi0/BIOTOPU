@@ -55,6 +55,6 @@ export const animales: Animal[] = [
     cientifico: "Indoplanorbis exustus",
     autor: "Annabdale y Prashad, 1921 (Deshayes, 1833)",
     descripcion:
-      "Caracol que se alimenta de restos orgánicos y algas, con una resistencia frente a diferentes ambientes adversos. Su especie se encuentra por todo el globo, pero Indoplanorbis es más típico de Asia. Es hermafrodita y coloca bolsitas de huevos pegadas a las hojas.",
+      "Caracol usado para limpiar algas de cualquier tipo y lugar, que resiste en ambientes adversos al poder respirar aire. Su primo Planorbis se encuentra por casi todo el globo, pero Indoplanorbis es más típico de Asia. Es hermafrodita y coloca bolsitas de huevos pegadas a las hojas.",
   },
 ]

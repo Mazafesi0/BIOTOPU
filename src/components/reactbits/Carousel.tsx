@@ -52,6 +52,7 @@ export interface CarouselProps {
   initialIndex?: number;
   theme?: 'dark' | 'light';
   onChange?: (index: number) => void;
+  onItemClick?: (index: number) => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -347,6 +348,7 @@ export default function Carousel({
   initialIndex = 0,
   theme = 'dark',
   onChange,
+  onItemClick,
   className = '',
   style
 }: CarouselProps) {
@@ -919,6 +921,7 @@ export default function Carousel({
                 aria-label={`${index + 1} of ${count}`}
                 onClick={() => {
                   if (index !== active) engineRef.current?.goTo(index);
+                  onItemClick?.(index);
                 }}
               >
                 <Card item={item} round={round} compact={round && cardWidth < 240} />

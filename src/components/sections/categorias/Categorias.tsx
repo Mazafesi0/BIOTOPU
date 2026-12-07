@@ -2,6 +2,7 @@ import Reveal from "@/components/common/Reveal"
 import Carousel from "@/components/reactbits/Carousel"
 import { carouselConfig } from "@/config/carousel"
 import { categories } from "@/config/categories"
+import { scrollToCategoryHeading } from "@/lib/categoryNavigation"
 
 const items = categories.map((categoria, i) => ({
   title: `${String(i + 1).padStart(2, "0")} ${categoria.label}`,
@@ -21,7 +22,14 @@ export default function Categorias() {
         </h3>
 
         <div className="relative flex justify-center">
-          <Carousel items={items} {...carouselConfig} />
+          <Carousel
+            items={items}
+            {...carouselConfig}
+            onItemClick={(index) => {
+              const category = categories[index]
+              if (category) scrollToCategoryHeading(category.id)
+            }}
+          />
         </div>
       </Reveal>
     </section>

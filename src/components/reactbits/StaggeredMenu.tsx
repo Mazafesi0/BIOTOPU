@@ -2,6 +2,7 @@
 
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { scrollToCategoryHeading } from '@/lib/categoryNavigation';
 
 // ─── Ajustes fáciles de tocar ────────────────────────────────────────────────
 // Espacio reservado a la derecha de cada palabra para el número (01, 02...).
@@ -77,8 +78,10 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const spinTweenRef = useRef<gsap.core.Timeline | null>(null);
   const textCycleAnimRef = useRef<gsap.core.Tween | null>(null);
   const colorTweenRef = useRef<gsap.core.Tween | null>(null);
+  const logoTweenRef = useRef<gsap.core.Tween | null>(null);
 
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const logoRef = useRef<HTMLImageElement | null>(null);
   const busyRef = useRef(false);
 
   const itemEntranceTweenRef = useRef<gsap.core.Tween | null>(null);
@@ -372,6 +375,40 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     }
   }, [playClose, animateIcon, animateColor, animateText, onMenuClose]);
 
+  const handleCategoryClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>, link: string) => {
+      const id = link.slice(1);
+      if (!id) return;
+
+      event.preventDefault();
+      if (!scrollToCategoryHeading(id)) return;
+
+      closeMenu();
+      window.history.pushState(null, '', link);
+    },
+    [closeMenu]
+  );
+
+  const handleLogoClick = useCallback(() => {
+    closeMenu();
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+
+    const logo = logoRef.current;
+    if (!logo) return;
+
+    logoTweenRef.current?.kill();
+    logoTweenRef.current = gsap.to(logo, {
+      scale: 1.4,
+      duration: 0.18,
+      ease: 'power1.inOut',
+      yoyo: true,
+      repeat: 1
+    });
+  }, [closeMenu]);
+
   React.useEffect(() => {
     if (!closeOnClickAway || !open) return;
 
@@ -430,8 +467,14 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between p-[2em] bg-transparent pointer-events-none z-20"
           aria-label="Main navigation header"
         >
-          <div className="sm-logo flex items-center select-none pointer-events-auto" aria-label="Logo">
+          <button
+            className="sm-logo flex items-center select-none pointer-events-auto"
+            aria-label="Volver al inicio"
+            onClick={handleLogoClick}
+            type="button"
+          >
             <img
+              ref={logoRef}
               src={logoUrl || '/src/assets/logos/reactbits-gh-white.svg'}
               alt="Logo"
               className="sm-logo-img block h-8 w-auto object-contain"
@@ -439,7 +482,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
               width={110}
               height={24}
             />
-          </div>
+          </button>
 
           <button
             ref={toggleBtnRef}
@@ -505,6 +548,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                       href={it.link}
                       aria-label={it.ariaLabel}
                       data-index={idx + 1}
+                      onClick={(event) => handleCategoryClick(event, it.link)}
                     >
                       <span className="sm-panel-itemLabel inline-block">{it.label}</span>
                     </a>
@@ -550,6 +594,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 2em; background: transparent; pointer-events: none; z-index: 20; }
 .sm-scope .staggered-menu-header > * { pointer-events: auto; }
 .sm-scope .sm-logo { display: flex; align-items: center; user-select: none; }
+.sm-scope .sm-logo { border: 0; padding: 0; background: transparent; cursor: pointer; }
+.sm-scope .sm-logo:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 .sm-scope .sm-logo-img { display: block; height: 32px; width: auto; object-fit: contain; transition: filter 0.3s ease 0.18s; }
 .sm-scope .sm-toggle { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; background: transparent; border: none; cursor: pointer; color: #e9e9ef; font-weight: 500; line-height: 1; overflow: visible; }
 .sm-scope .sm-toggle:focus-visible { outline: 2px solid #ffffffaa; outline-offset: 4px; border-radius: 4px; }

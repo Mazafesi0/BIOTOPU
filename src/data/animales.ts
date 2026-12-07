@@ -45,7 +45,7 @@ export const animales: Animal[] = [
     cientifico: "Filopaludina martensi",
     autor: "Frauenfeld, 1864 (Martens, 1860)",
     descripcion:
-      "Caracol gigante de agua dulce que se alimenta de detritos y filtra el agua, es la base del equipo de limpieza. Vive en cursos lentos de Tailandia y otras partes de Indochina. Es unisexual y da a luz directamente. Se le aprecia mucho en la gastronomía del sudeste asiático.",
+      "Caracol gigante de agua dulce que se alimenta de detritos y filtra el agua, es la base del equipo de limpieza. Es unisexual y da a luz directamente. Se le aprecia mucho en la gastronomía del sudeste asiático.",
   },
   {
     id: "caracol-cuerno-de-carnero",
@@ -55,6 +55,6 @@ export const animales: Animal[] = [
     cientifico: "Indoplanorbis exustus",
     autor: "Annabdale y Prashad, 1921 (Deshayes, 1833)",
     descripcion:
-      "Caracol usado para limpiar algas de cualquier tipo y lugar, que resiste en ambientes adversos al poder respirar aire. Su primo Planorbis se encuentra por casi todo el globo, pero Indoplanorbis es más típico de Asia. Es hermafrodita y coloca bolsitas de huevos pegadas a las hojas.",
+      "Caracol usado para limpiar algas de cualquier tipo y lugar, que resiste en ambientes adversos al poder respirar aire. Es hermafrodita y coloca bolsitas de huevos pegadas a las hojas.",
   },
 ]

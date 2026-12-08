@@ -13,6 +13,7 @@ export type SplitTextEffect = 'rise' | 'fade' | 'blur' | 'flip' | 'pop' | 'skew'
 export interface SplitTextProps {
   text: string;
   className?: string;
+  start?: boolean;
   delay?: number;
   duration?: number;
   ease?: string | ((t: number) => number);
@@ -88,6 +89,7 @@ const getEffect = (effect: SplitTextEffect, em: number): Look => {
 const SplitText = ({
   text,
   className = '',
+  start = true,
   delay = 50,
   duration = 1.25,
   ease,
@@ -135,7 +137,7 @@ const SplitText = ({
   useGSAP(
     () => {
       const el = ref.current;
-      if (!el || !text || !fontsLoaded) return;
+      if (!start || !el || !text || !fontsLoaded) return;
       el.getBoundingClientRect();
       if (!fontsAreLoaded()) {
         setFontsLoaded(false);
@@ -164,7 +166,7 @@ const SplitText = ({
           : marginValue < 0
             ? `-=${Math.abs(marginValue)}${marginUnit}`
             : `+=${marginValue}${marginUnit}`;
-      const start = `top ${startPct}%${sign}`;
+      const startPosition = `top ${startPct}%${sign}`;
       const unit: 'chars' | 'words' | 'lines' = splitType.includes('chars')
         ? 'chars'
         : splitType.includes('words')
@@ -374,7 +376,7 @@ const SplitText = ({
             scrollTrigger:
               trigger === 'load'
                 ? undefined
-                : { trigger: el, start, once: true, fastScrollEnd: true, anticipatePin: 0.4 },
+                : { trigger: el, start: startPosition, once: true, fastScrollEnd: true, anticipatePin: 0.4 },
             onComplete: () => {
               revealed = true;
               intro = null;
@@ -415,6 +417,7 @@ const SplitText = ({
     {
       dependencies: [
         text,
+        start,
         delay,
         duration,
         ease,
